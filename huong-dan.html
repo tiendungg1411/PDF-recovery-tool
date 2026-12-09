@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hướng dẫn khôi phục mật khẩu PDF</title>
+  <style>
+    body { max-width: 760px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.6 system-ui, sans-serif; color: #222; }
+    code, pre { background: #f1f3f5; border-radius: 4px; padding: .15em .35em; }
+    pre { padding: 1rem; overflow-x: auto; }
+    .note { border-left: 4px solid #b76e00; padding: .5rem 1rem; background: #fff8e8; }
+  </style>
+</head>
+<body>
+  <h1>Khôi phục mật khẩu PDF</h1>
+  <p>Ứng dụng chạy trên Windows, xử lý PDF hoàn toàn trên máy. Chỉ dùng với tài liệu bạn có quyền mở.</p>
+  <p class="note">Không chia sẻ PDF phiếu lương, mật khẩu, thông tin cá nhân hoặc file từ điển chứa mật khẩu. Ứng dụng không bảo đảm tìm được mật khẩu.</p>
+  <h2>Công nghệ sử dụng</h2>
+  <ul>
+    <li><strong>Python 3:</strong> ngôn ngữ xây dựng ứng dụng desktop; đã kiểm tra với Python 3.12 trên Windows.</li>
+    <li><strong>tkinter và ttk:</strong> thư viện giao diện đồ họa đi kèm Python.</li>
+    <li><strong>tkinterdnd2:</strong> hỗ trợ kéo thả file PDF vào giao diện.</li>
+    <li><strong>pypdf:</strong> đọc, thử mật khẩu và ghi bản PDF đã giải mã; phần mở rộng <code>pypdf[crypto]</code> cài thêm thư viện mật mã để hỗ trợ PDF mã hóa AES.</li>
+    <li><strong>HTML và CSS:</strong> tài liệu hướng dẫn này, mở trực tiếp bằng trình duyệt.</li>
+  </ul>
+  <p>Ứng dụng chạy offline sau khi cài các thư viện; bước cài đặt cần kết nối mạng.</p>
+  <h2>1. Cài đặt</h2>
+  <p>Nếu máy chưa cài Python, cài Python 3 từ <a href="https://www.python.org/downloads/">python.org</a> và chọn cài pip. Mở PowerShell tại thư mục chứa ứng dụng, chạy:</p>
+  <pre><code>py -m pip install "pypdf[crypto]" tkinterdnd2</code></pre>
+  <h2>2. Mở ứng dụng</h2>
+  <p>Trong PowerShell tại thư mục ứng dụng, chạy:</p>
+  <pre><code>py pdf_recover.py</code></pre>
+  <p>Trên máy đã cài ứng dụng theo thiết lập ban đầu, cũng có thể nhấp đúp <code>mo_pdf_recover.bat</code>. File này dùng đường dẫn Python 3.12 cài riêng cho tài khoản Windows; trên máy khác hãy dùng lệnh <code>py</code> ở trên hoặc sửa đường dẫn trong file.</p>
+  <h2>3. Chọn PDF và chế độ</h2>
+  <ol>
+    <li>Kéo một file PDF vào vùng kéo thả hoặc bấm <strong>Chọn PDF</strong>.</li>
+    <li>Chọn một chế độ:
+      <ul>
+        <li><strong>Gợi ý phiếu lương:</strong> nhập những thông tin có thể liên quan. Ngày sinh dùng dạng DD/MM/YYYY; số cuối SĐT/CCCD gồm 4–6 chữ số. Ứng dụng thử các biến thể phổ biến, không thử mọi cách ghép.</li>
+        <li><strong>File từ điển:</strong> chọn file văn bản UTF-8, mỗi dòng một mật khẩu. Khoảng trắng trong dòng được giữ nguyên.</li>
+        <li><strong>Brute-force số:</strong> thử mật khẩu chỉ gồm 4–8 chữ số, kể cả số 0 ở đầu. Có thể mất rất nhiều thời gian.</li>
+      </ul>
+    </li>
+    <li>Bấm <strong>Bắt đầu</strong>. Màn hình hiển thị số lần thử, tốc độ và mật khẩu đang thử. Bấm <strong>Dừng</strong> để hủy.</li>
+  </ol>
+  <h2>4. Kết quả</h2>
+  <p>Nếu tìm thấy mật khẩu, ứng dụng hiển thị mật khẩu và lưu bản PDF không mật khẩu cạnh file gốc, tên có hậu tố <code>_unlocked</code>. Nếu tên đã tồn tại, ứng dụng chọn tên khác; file gốc không bị sửa.</p>
+  <p>Nếu không tìm thấy, thử danh sách gợi ý khác hoặc liên hệ người gửi để xin mật khẩu hay bản mới. File PDF đã mở khóa không còn được bảo vệ bằng mật khẩu; hãy lưu ở nơi an toàn.</p>
+</body>
+</html>
