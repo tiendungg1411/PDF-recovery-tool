@@ -31,6 +31,11 @@
   <p>Trong PowerShell tại thư mục ứng dụng, chạy:</p>
   <pre><code>py pdf_recover.py</code></pre>
   <p>Trên máy đã cài ứng dụng theo thiết lập ban đầu, cũng có thể nhấp đúp <code>mo_pdf_recover.bat</code>. File này dùng đường dẫn Python 3.12 cài riêng cho tài khoản Windows; trên máy khác hãy dùng lệnh <code>py</code> ở trên hoặc sửa đường dẫn trong file.</p>
+  <h2>Đóng gói file EXE</h2>
+  <p>Trên Windows, cài PyInstaller và chạy lệnh sau tại thư mục ứng dụng:</p>
+  <pre><code>py -m pip install pyinstaller
+py -m PyInstaller --noconfirm --onefile --windowed --name PDF-Recovery-Tool --icon assets/file-lock.ico --add-data "assets/file-lock.ico;assets" --collect-all tkinterdnd2 --collect-all cryptography pdf_recover.py</code></pre>
+  <p>File được tạo tại <code>dist/PDF-Recovery-Tool.exe</code>. Icon dựa trên <a href="https://lucide.dev/icons/file-lock">Lucide File Lock</a>, giấy phép ISC; xem <code>assets/LUCIDE-LICENSE.txt</code>.</p>
   <h2>3. Chọn PDF và chế độ</h2>
   <ol>
     <li>Kéo một file PDF vào vùng kéo thả hoặc bấm <strong>Chọn PDF</strong>.</li>

@@ -70,6 +70,7 @@ class App(TkinterDnD.Tk):
     def __init__(self):
         super().__init__()
         self.title('Khôi phục mật khẩu PDF — Offline')
+        self.iconbitmap(str(Path(__file__).resolve().parent / 'assets' / 'file-lock.ico'))
         self.geometry('720x650')
         self.minsize(620, 590)
         self.events = queue.Queue()
